@@ -15,18 +15,20 @@ npm install
 
 **Note:** You must obtain and install engines **before** running Shoginet:
 
-* **Linux - from source:** Use `./scripts/yaneuraou.sh` and `./scripts/fairy.sh` to download and build engines yourself. Make sure you have a C/C++ compiler and build tools installed. It will take a few minutes per engine.
-* **Ready to use binary:** Make sure to download the correct version for your OS and CPU. 
-  - YaneuraOu - [YaneuraOu repo releases](https://github.com/yaneurao/YaneuraOu/releases)
-  - Fairy Stockfish - [Fairy Stockfish website](https://fairy-stockfish.github.io/download/), download largeboard (all variants) version
+* **Linux x86-64 (SSE4.2 or AVX2) - from source:** Run `npm run build-engines` (or `./scripts/yaneuraou.sh` and `./scripts/fairy.sh`). Install a C++ compiler (`g++` for NAGISA), GNU Make, Python 3, `curl`, `tar`, and Git. The NAGISA script builds the matching executable from the release source and installs its evaluation files.
+* **Prebuilt binaries:** Choose binaries for your OS and CPU and place them in `engines/`.
+  - NAGISA V4 - [keinoda/YaneuraOu releases](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4). Use the evaluation files from the same release: run `./scripts/eval.sh` in a POSIX shell, or copy `nn.bin`, `progress.bin`, and `eval_options.txt` from the unpacked release's `eval/` into Shoginet's `eval/`.
+  - Fairy Stockfish - [Fairy Stockfish website](https://fairy-stockfish.github.io/download/), download the largeboard (all variants) version.
 
-Do not forget to check if path to engines is correct set (next step)
+A fresh checkout does not include evaluation files: `nn.bin` alone is about 172 MiB, over GitHub's per-file limit. The NAGISA scripts download from the `keinoda/YaneuraOu` GitHub release; for an offline host, transfer the matching binary and evaluation files yourself. Allow about 1 GiB of free space in the checkout for the source build, and run only one installer at a time.
+
+When upgrading from YaneuraOu, stop Shoginet before pulling the update: the previously tracked `eval/nn.bin` is removed. Install NAGISA and replace any remaining old evaluation files with the matching release files. Before restarting, update any engine path override in `config/local.json` (e.g. `./engines/NAGISA_V4.exe` on Windows).
 
 ## Configuration
 
 Configuration is stored in `config` directory. Write your own overrides to `local.json`.
 
-Most importantly you want to make sure that engine path is correctly set. By default we look into `engines` directory. _Yaneuraou_ engine default name is `YaneuraOu-by-gcc` and _Fairy Stockfish_ default name is `fairy-stockfish`
+Most importantly you want to make sure that engine path is correctly set. By default we look into `engines` directory. The YaneuraOu slot runs _NAGISA V4_ (`./engines/NAGISA_V4`), and _Fairy Stockfish_ keeps its default name `fairy-stockfish`.
 
 ## Usage
 

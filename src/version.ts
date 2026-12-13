@@ -41,7 +41,9 @@ export function verifyFairyVersion(versionStr: string): void {
 }
 
 export function verifyYaneuraouVersion(versionStr: string): void {
-  const match = versionStr.match(/YaneuraOu NNUE ([\d.]+)/);
+  const match = versionStr.match(
+    /^(?:NAGISA_V\d+|YaneuraOu) NNUE (\d+(?:\.\d+)*)(?:git)?(?:\s|$)/,
+  );
   if (!match) throw "Can't identify YaneuraOu version";
 
   const version = parseFloat(match[1]);

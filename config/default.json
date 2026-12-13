@@ -2,7 +2,7 @@
   "workers": 1,
   "engines": {
     "yaneuraou": {
-      "path": "./engines/YaneuraOu-by-gcc",
+      "path": "./engines/NAGISA_V4",
       "threads": 1,
       "memory": 64
     },
