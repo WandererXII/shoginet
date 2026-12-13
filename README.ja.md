@@ -17,18 +17,18 @@ npm install
 
 **注意:** Shoginetを実行する**前に**、エンジンを入手してインストールする必要があります：
 
-* **Linux - ソースから:** `./scripts/yaneuraou.sh` と `./scripts/fairy.sh` を使用して、エンジンを自分でダウンロードしビルドしてください。C/C++コンパイラとビルドツールがインストールされていることを確認してください。エンジンごとに数分かかります。
-* **バイナリの使用:** お使いのOSとCPUに適したバージョンを確実にダウンロードしてください。
-  - やねうら王 (YaneuraOu) - [YaneuraOu リポジトリのリリース](https://github.com/yaneurao/YaneuraOu/releases)
-  - Fairy Stockfish - [Fairy Stockfish 公式サイト](https://fairy-stockfish.github.io/download/) から、largeboard (all variants) バージョンをダウンロードしてください
+* **Linux x86-64（SSE4.2 または AVX2）- ソースから:** `npm run build-engines`（または `./scripts/yaneuraou.sh` と `./scripts/fairy.sh`）を実行してください。C++ コンパイラ（NAGISA には `g++`）、GNU Make、Python 3、`curl`、`tar`、Git が必要です。NAGISA のビルドスクリプトは評価ファイルもインストールします。
+* **ビルド済みバイナリ:** お使いの OS と CPU に合ったバイナリを `engines/` に配置してください。
+  - NAGISA V4 - [keinoda/YaneuraOu のリリース](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4)。評価ファイルは同じリリースのものを使用してください。POSIX シェルで `./scripts/eval.sh` を実行するか、展開したリリースの `eval/` から `nn.bin`、`progress.bin`、`eval_options.txt` を Shoginet の `eval/` にコピーしてください。
+  - Fairy Stockfish - [Fairy Stockfish 公式サイト](https://fairy-stockfish.github.io/download/) から、largeboard (all variants) バージョンをダウンロードしてください。
 
-エンジンへのパスが正しく設定されているか、忘れずに確認してください（次のステップ）。
+評価ファイルは Git の管理対象外です。やねうら王からアップグレードする場合は、エンジンと評価ファイルを入れ替える前に Shoginet を停止し、`config/local.json` でエンジンのパスを上書きしている場合は更新してください（Windows では `./engines/NAGISA_V4.exe` など）。
 
 ## 設定 (Configuration)
 
 設定は `config` ディレクトリに保存されています。独自のオーバーライド設定は `local.json` に記述してください。
 
-最も重要なのは、エンジンへのパスが正しく設定されているか確認することです。デフォルトでは `engines` ディレクトリを探します。_やねうら王 (YaneuraOu)_ エンジンのデフォルト名は `YaneuraOu-by-gcc`、_Fairy Stockfish_ のデフォルト名は `fairy-stockfish` です。
+最も重要なのは、エンジンへのパスが正しく設定されているか確認することです。デフォルトでは `engines` ディレクトリを探します。やねうら王 (YaneuraOu) の設定枠では _NAGISA V4_ (`./engines/NAGISA_V4`) を使用し、_Fairy Stockfish_ のデフォルト名は `fairy-stockfish` です。
 
 ## 使い方
 

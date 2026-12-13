@@ -4,4 +4,4 @@ config/local.json
 tsconfig.tsbuildinfo
 eval/*.bin
 eval/eval_options.txt
-engines/NAGISA_V4
+eval/.nagisa-eval.*/

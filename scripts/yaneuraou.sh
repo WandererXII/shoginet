@@ -1,30 +1,27 @@
 #!/bin/sh
 
-# NAGISA V4 (YaneuraOu 9.80 based) — the strongest free shogi engine at the time of writing.
-# https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4
-#
-# The release ships a source archive that corresponds to the published binaries, and the
-# engine has to be built from it: the net uses a progress-bucket arrangement that the
-# upstream architecture generator does not reproduce.
+# Build from the NAGISA V4 release source: the upstream generator does not
+# reproduce the progress-bucket layout used by this evaluation network.
 
 set -e
 
-echo "- Getting NAGISA V4 source..."
+cd "$(dirname "$0")/.."
 
-cd engines
+TARGET="engines/NAGISA_V4"
+URL="https://github.com/keinoda/YaneuraOu/releases/download/nagisa-v4/NAGISA_V4-source-20261030-tournament.tar.gz"
 
-SRC_ARCHIVE="nagisa_v4_source.tar.gz"
-SRC_URL="https://github.com/keinoda/YaneuraOu/releases/download/nagisa-v4/NAGISA_V4-source-20261030-tournament.tar.gz"
-
-if [ -d NAGISA_V4/source ]; then
-    cd NAGISA_V4/source
-    make clean > /dev/null
-else
-    curl -L -o "$SRC_ARCHIVE" "$SRC_URL"
-    tar xzf "$SRC_ARCHIVE"
-    rm -f "$SRC_ARCHIVE"
-    cd NAGISA_V4/source
+if [ -d "$TARGET" ]; then
+    echo "- $TARGET is a directory; move it aside before building." >&2
+    exit 1
 fi
+
+WORK=$(mktemp -d engines/.nagisa-build.XXXXXX)
+trap 'rm -rf "$WORK"' 0
+trap 'exit 1' HUP INT TERM
+
+echo "- Getting NAGISA V4 source..."
+curl -fL -o "$WORK/source.tar.gz" "$URL"
+tar -xzf "$WORK/source.tar.gz" -C "$WORK"
 
 echo "- Determining CPU architecture..."
 
@@ -38,14 +35,26 @@ fi
 
 echo "- Building NAGISA V4 $ARCH ... (patience advised)"
 
-make -j$(nproc || echo 4) tournament \
-  TARGET_CPU=$ARCH \
-  YANEURAOU_EDITION=YANEURAOU_ENGINE_SFNN_halfkahm2_2304_15_64_progress8 \
-  COMPILER=$COMP \
-  PYTHON=python3 \
-  ENGINE_NAME=NAGISA_V4 \
-  TARGET=../../NAGISA_V4 \
-  EXTRA_CPPFLAGS="-DHASH_KEY_BITS=128 -DTT_CLUSTER_SIZE=4 -DUSE_LAZY_EVALUATE -DUSE_FINNY_TABLES -DUSE_FINNY_RESET" \
-  > /dev/null
+(
+    cd "$WORK/NAGISA_V4/source"
+    make -j"$(nproc || echo 4)" tournament \
+      TARGET_CPU="$ARCH" \
+      YANEURAOU_EDITION=YANEURAOU_ENGINE_SFNN_halfkahm2_2304_15_64_progress8 \
+      COMPILER="$COMP" \
+      PYTHON=python3 \
+      ENGINE_NAME=NAGISA_V4 \
+      TARGET=../NAGISA_V4 \
+      EXTRA_CPPFLAGS="-DHASH_KEY_BITS=128 -DTT_CLUSTER_SIZE=4 -DUSE_LAZY_EVALUATE -DUSE_FINNY_TABLES -DUSE_FINNY_RESET" \
+      > /dev/null
+)
+
+BIN="$WORK/NAGISA_V4/NAGISA_V4"
+if [ ! -x "$BIN" ]; then
+    echo "- NAGISA V4 build did not produce an executable." >&2
+    exit 1
+fi
+
+sh scripts/eval.sh "$PWD/$WORK/NAGISA_V4/eval"
+mv -f "$BIN" "$TARGET"
 
 echo "- Done!"

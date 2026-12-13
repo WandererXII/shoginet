@@ -15,14 +15,12 @@ npm install
 
 **Note:** You must obtain and install engines **before** running Shoginet:
 
-* **Linux - from source:** Use `./scripts/yaneuraou.sh`, `./scripts/eval.sh` and `./scripts/fairy.sh` to download and build engines yourself. Make sure you have a C/C++ compiler and build tools installed. It will take a few minutes per engine.
-* **Ready to use binary:** Make sure to download the correct version for your OS and CPU.
-  - NAGISA V4 - [keinoda/YaneuraOu releases](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4), build it from the published source archive so the architecture matches the net
-  - Fairy Stockfish - [Fairy Stockfish website](https://fairy-stockfish.github.io/download/), download largeboard (all variants) version
+* **Linux x86-64 (SSE4.2 or AVX2) - from source:** Run `npm run build-engines` (or `./scripts/yaneuraou.sh` and `./scripts/fairy.sh`). Install a C++ compiler (`g++` for NAGISA), GNU Make, Python 3, `curl`, `tar`, and Git. The NAGISA script builds the matching executable from the release source and installs its evaluation files.
+* **Prebuilt binaries:** Choose binaries for your OS and CPU and place them in `engines/`.
+  - NAGISA V4 - [keinoda/YaneuraOu releases](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4). Use the evaluation files from the same release: run `./scripts/eval.sh` in a POSIX shell, or copy `nn.bin`, `progress.bin`, and `eval_options.txt` from the unpacked release's `eval/` into Shoginet's `eval/`.
+  - Fairy Stockfish - [Fairy Stockfish website](https://fairy-stockfish.github.io/download/), download the largeboard (all variants) version.
 
-The evaluation files are not part of this repository: `nn.bin` is 172 MB, over GitHub's per-file limit. `./scripts/eval.sh` downloads `nn.bin`, `progress.bin` and `eval_options.txt` into `eval/` once; they are gitignored.
-
-Do not forget to check if path to engines is correct set (next step)
+The evaluation files are gitignored: `nn.bin` alone is about 172 MiB, over GitHub's per-file limit. When upgrading from YaneuraOu, stop Shoginet before installing NAGISA and its evaluation files, and update any engine path override in `config/local.json` (e.g. `./engines/NAGISA_V4.exe` on Windows).
 
 ## Configuration
 
