@@ -41,8 +41,9 @@ export function verifyFairyVersion(versionStr: string): void {
 }
 
 export function verifyYaneuraouVersion(versionStr: string): void {
-  // NAGISA V4 reports `NAGISA_V4 NNUE 9.80git ...`; older builds report `YaneuraOu NNUE 7.63 ...`.
-  const match = versionStr.match(/NNUE (\d+\.\d+)/);
+  const match = versionStr.match(
+    /^(?:NAGISA_V\d+|YaneuraOu) NNUE (\d+(?:\.\d+)*)(?:git)?(?:\s|$)/,
+  );
   if (!match) throw "Can't identify YaneuraOu version";
 
   const version = parseFloat(match[1]);
