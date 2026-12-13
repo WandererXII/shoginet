@@ -15,10 +15,12 @@ npm install
 
 **Note:** You must obtain and install engines **before** running Shoginet:
 
-* **Linux - from source:** Use `./scripts/yaneuraou.sh` and `./scripts/fairy.sh` to download and build engines yourself. Make sure you have a C/C++ compiler and build tools installed. It will take a few minutes per engine.
-* **Ready to use binary:** Make sure to download the correct version for your OS and CPU. 
-  - YaneuraOu - [YaneuraOu repo releases](https://github.com/yaneurao/YaneuraOu/releases)
+* **Linux - from source:** Use `./scripts/yaneuraou.sh`, `./scripts/eval.sh` and `./scripts/fairy.sh` to download and build engines yourself. Make sure you have a C/C++ compiler and build tools installed. It will take a few minutes per engine.
+* **Ready to use binary:** Make sure to download the correct version for your OS and CPU.
+  - NAGISA V4 - [keinoda/YaneuraOu releases](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4), build it from the published source archive so the architecture matches the net
   - Fairy Stockfish - [Fairy Stockfish website](https://fairy-stockfish.github.io/download/), download largeboard (all variants) version
+
+The evaluation files are not part of this repository: `nn.bin` is 172 MB, over GitHub's per-file limit. `./scripts/eval.sh` downloads `nn.bin`, `progress.bin` and `eval_options.txt` into `eval/` once; they are gitignored.
 
 Do not forget to check if path to engines is correct set (next step)
 
@@ -26,7 +28,7 @@ Do not forget to check if path to engines is correct set (next step)
 
 Configuration is stored in `config` directory. Write your own overrides to `local.json`.
 
-Most importantly you want to make sure that engine path is correctly set. By default we look into `engines` directory. _Yaneuraou_ engine default name is `YaneuraOu-by-gcc` and _Fairy Stockfish_ default name is `fairy-stockfish`
+Most importantly you want to make sure that engine path is correctly set. By default we look into `engines` directory. The YaneuraOu slot runs _NAGISA V4_ (`./engines/NAGISA_V4`), and _Fairy Stockfish_ keeps its default name `fairy-stockfish`.
 
 ## Usage
 
