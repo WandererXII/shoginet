@@ -20,7 +20,9 @@ npm install
   - NAGISA V4 - [keinoda/YaneuraOu releases](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4). Use the evaluation files from the same release: run `./scripts/eval.sh` in a POSIX shell, or copy `nn.bin`, `progress.bin`, and `eval_options.txt` from the unpacked release's `eval/` into Shoginet's `eval/`.
   - Fairy Stockfish - [Fairy Stockfish website](https://fairy-stockfish.github.io/download/), download the largeboard (all variants) version.
 
-The evaluation files are gitignored: `nn.bin` alone is about 172 MiB, over GitHub's per-file limit. When upgrading from YaneuraOu, stop Shoginet before installing NAGISA and its evaluation files, and update any engine path override in `config/local.json` (e.g. `./engines/NAGISA_V4.exe` on Windows).
+A fresh checkout does not include evaluation files: `nn.bin` alone is about 172 MiB, over GitHub's per-file limit. The NAGISA scripts download from the `keinoda/YaneuraOu` GitHub release; for an offline host, transfer the matching binary and evaluation files yourself. Allow about 1 GiB of free space in the checkout for the source build, and run only one installer at a time.
+
+When upgrading from YaneuraOu, stop Shoginet before pulling the update: the previously tracked `eval/nn.bin` is removed. Install NAGISA and replace any remaining old evaluation files with the matching release files. Before restarting, update any engine path override in `config/local.json` (e.g. `./engines/NAGISA_V4.exe` on Windows).
 
 ## Configuration
 

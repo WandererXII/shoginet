@@ -22,7 +22,9 @@ npm install
   - NAGISA V4 - [keinoda/YaneuraOu のリリース](https://github.com/keinoda/YaneuraOu/releases/tag/nagisa-v4)。評価ファイルは同じリリースのものを使用してください。POSIX シェルで `./scripts/eval.sh` を実行するか、展開したリリースの `eval/` から `nn.bin`、`progress.bin`、`eval_options.txt` を Shoginet の `eval/` にコピーしてください。
   - Fairy Stockfish - [Fairy Stockfish 公式サイト](https://fairy-stockfish.github.io/download/) から、largeboard (all variants) バージョンをダウンロードしてください。
 
-評価ファイルは Git の管理対象外です。やねうら王からアップグレードする場合は、エンジンと評価ファイルを入れ替える前に Shoginet を停止し、`config/local.json` でエンジンのパスを上書きしている場合は更新してください（Windows では `./engines/NAGISA_V4.exe` など）。
+新規チェックアウトには評価ファイルが含まれません。`nn.bin` だけで約 172 MiB あり、GitHub のファイルサイズ上限を超えます。NAGISA のスクリプトは GitHub の `keinoda/YaneuraOu` リリースからダウンロードするため、オフライン環境には同じリリースのバイナリと評価ファイルを手動で転送してください。ソースからビルドする場合は、チェックアウト先に約 1 GiB の空き容量を確保し、インストールは同時に実行しないでください。
+
+やねうら王からアップグレードする場合は、更新を取得する前に Shoginet を停止してください。更新で、これまで Git で管理されていた `eval/nn.bin` が削除されます。NAGISA をインストールし、古い評価ファイルが残っていれば同じリリースの評価ファイルに置き換えてください。再起動する前に、`config/local.json` でエンジンのパスを上書きしている場合は更新してください（Windows では `./engines/NAGISA_V4.exe` など）。
 
 ## 設定 (Configuration)
 

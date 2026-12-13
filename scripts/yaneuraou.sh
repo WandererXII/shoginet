@@ -15,6 +15,7 @@ if [ -d "$TARGET" ]; then
     exit 1
 fi
 
+mkdir -p engines
 WORK=$(mktemp -d engines/.nagisa-build.XXXXXX)
 trap 'rm -rf "$WORK"' 0
 trap 'exit 1' HUP INT TERM
@@ -22,6 +23,7 @@ trap 'exit 1' HUP INT TERM
 echo "- Getting NAGISA V4 source..."
 curl -fL -o "$WORK/source.tar.gz" "$URL"
 tar -xzf "$WORK/source.tar.gz" -C "$WORK"
+rm "$WORK/source.tar.gz"
 
 echo "- Determining CPU architecture..."
 
